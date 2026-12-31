@@ -95,6 +95,7 @@ function start(print){
     checks.push([2,()=>{const p=sel.value===q.dreapta?2:0;res.className='ru-res '+(p?'ru-ok':'ru-bad');res.textContent=(p?'Верно':'Ответ: '+q.dreapta)+' · '+p+'/2 · '+ref(q.referinta);return p}])});
   if(print){const u=el('p','','Варианты: '+right.map((x,i)=>String.fromCharCode(65+i)+') '+x).join('; '));k3.c.append(u)}
   head('IV','Тест с несколькими ответами');
+  box.append(el('p','text-sm text-estompat mt-2','Верными могут быть один, два или три варианта, а может не быть ни одного. Если верных нет, ничего не отмечайте.'));
   t.gn.forEach((q,n)=>{const k=card((n+1)+'. '+q.text,q.referinta),o=shuffle(q.variante.map((_,i)=>i)),r=choice(k.c,o.map(i=>q.variante[i]),'checkbox');
     checks.push([5,()=>{const p=o.every((i,j)=>r[j].checked===q.corecte.includes(i))?5:0;k.done(p,5,q.corecte.map(i=>q.variante[i]).join('; ')||'ни один вариант не верен');return p}])});
   if(t.ord.length)head('V','Расставьте части стиха по порядку');
